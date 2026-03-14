@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JDKT Trainings - Learn With KASTRO</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#1d3557,#457b9d);
+color:white;
+text-align:center;
+}
+
+.container{
+width:500px;
+margin:auto;
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#1d3557;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>JDKT Trainings</h1>
+<h3>Learn With KASTRO</h3>
+
+<div class="container">
+
+<form action="/submit" method="post">
+
+<input type="text" name="name" placeholder="Enter Name" required>
+
+<input type="email" name="email" placeholder="Enter Email" required>
+
+<select name="batch">
+<option>JDKT Batch 5</option>
+<option>JDKT Batch 6</option>
+<option>JDKT Batch 7</option>
+<option>JDKT Batch 8</option>
+</select>
+
+<label>Training Rating</label>
+
+<select name="rating">
+<option value="1">⭐</option>
+<option value="2">⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="5">⭐⭐⭐⭐⭐</option>
+</select>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

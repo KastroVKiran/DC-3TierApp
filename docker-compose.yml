@@ -1,0 +1,71 @@
+version: "3.8"
+
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: jdkt_mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jdkt
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    networks:
+      - jdkt_net
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  backend:
+
+    build: ./backend
+    container_name: jdkt_backend
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/jdkt?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    ports:
+      - "8081:8080"
+
+    networks:
+      - jdkt_net
+
+
+  frontend:
+
+    build: ./frontend
+    container_name: jdkt_frontend
+
+    environment:
+      BACKEND_URL: http://backend:8080
+
+    depends_on:
+      - backend
+
+    ports:
+      - "80:8080"
+
+    networks:
+      - jdkt_net
+
+
+volumes:
+  mysql_data:
+
+
+networks:
+  jdkt_net:
